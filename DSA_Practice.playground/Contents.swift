@@ -77,3 +77,84 @@ func containsDuplicate(nums: String) -> Bool {
     return false
 }
 print(containsDuplicate(nums: "bdbhdfgbdf"))
+
+// STack implementation
+print("---Stack implementaion----")
+struct Stack {
+    private var elements: [Int] = []
+    
+    // add an element
+    mutating func addElement(val: Int) {
+        elements.append(val)
+    }
+    // pop an element
+    mutating func removeElement(val: Int) -> Int? {
+        elements.popLast()
+    }
+    func peek() -> Int? {
+        return elements.last
+    }
+    var isEmpty: Bool {
+        return elements.isEmpty
+    }
+    var count: Int {
+        return elements.count
+    }
+}
+
+var ss = Stack()
+ss.addElement(val: 2)
+ss.addElement(val: 3)
+ss.addElement(val: 4)
+ss.addElement(val: 5)
+print(ss.peek())
+
+print(ss.removeElement(val: 5))
+print(ss.removeElement(val: 4))
+print(ss.removeElement(val: 3))
+print(ss.removeElement(val: 2))
+print(ss.removeElement(val: 4))
+
+// stack implementation in string
+struct GenericStack<T> {
+     var elements: [T] = []
+    mutating func push(element: T) {
+        elements.append(element)
+    }
+    mutating func popElement(val: T) -> T? {
+        elements.popLast()
+    }
+    func peek() -> T? {
+        return elements.last
+    }
+    var isEmpty: Bool {
+        return elements.isEmpty
+    }
+    var count: Int {
+        return elements.count
+    }
+}
+
+var ss1 = GenericStack<Int>()
+ss1.push(element: 2)
+ss1.push(element: 3)
+ss1.push(element: 4)
+ss1.push(element: 5)
+ss1.push(element: 6)
+
+print(ss1.elements)
+print(ss1.popElement(val: 6))
+print(ss1.elements)
+print(ss1.popElement(val: 5))
+print(ss1.elements)
+print(ss1.peek())
+
+var ss2 = GenericStack<String>()
+ss2.push(element: "Swayam")
+ss2.push(element: "is")
+ss2.push(element: "a")
+ss2.push(element: "good")
+ss2.push(element: "boy")
+print(ss2.elements)
+print(ss2.popElement(val: "boy"))
+print(ss2.elements)
