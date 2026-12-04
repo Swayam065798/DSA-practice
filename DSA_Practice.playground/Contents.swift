@@ -157,4 +157,4 @@ ss2.push(element: "good")
 ss2.push(element: "boy")
 print(ss2.elements)
 print(ss2.popElement(val: "boy"))
-print(ss2.elements)
+print(ss2.elements)v
