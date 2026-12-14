@@ -101,6 +101,9 @@ struct Stack {
         return elements.isEmpty
     }
     var count: Int {
-        return elements
+        return elements.count
     }
 }
+
+var ss = Stack()
+ss.addElement(val: 2)
